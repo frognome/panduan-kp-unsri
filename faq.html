@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FAQ Seputar KP — Panduan KP SI Unsri</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300..500,0..1,0" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#1E3A8A',
+              light: '#2563EB',
+              soft: '#EFF6FF',
+              dark: '#172554',
+            },
+            accent: {
+              DEFAULT: '#F59E0B',
+              soft: '#FFFBEB',
+              border: '#FDE68A',
+              text: '#B45309',
+            },
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .desktop-backdrop {
+      background-color: #F1F5F9;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.18s; }
+  </style>
+</head>
+<body class="desktop-backdrop text-slate-900 min-h-[100dvh] flex items-center justify-center sm:py-6">
+
+  <!-- App Shell -->
+  <div class="w-full max-w-[430px] h-[100dvh] sm:h-[840px] bg-slate-50/70 sm:rounded-[32px] sm:border sm:border-slate-200/90 sm:shadow-[0_24px_60px_-15px_rgba(15,23,42,0.12)] flex flex-col overflow-hidden relative">
+
+    <!-- Header -->
+    <header class="shrink-0 bg-white/90 backdrop-blur-md border-b border-slate-200/70 px-4 h-16 flex items-center justify-between gap-3 z-20">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="beranda.html" aria-label="Kembali ke Beranda" class="sfx-link w-9 h-9 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-brand shrink-0 transition-colors active:scale-95">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <span class="text-[11px] font-medium text-slate-400 leading-none">Pusat Bantuan</span>
+          <h1 class="font-display text-[16px] font-bold tracking-[-0.02em] text-slate-900 mt-1 leading-none truncate">
+            FAQ Seputar KP
+          </h1>
+        </div>
+      </div>
+      <span id="faq-count-badge" class="text-[11px] font-semibold text-brand bg-brand-soft px-2.5 py-1 rounded-lg tabular-nums shrink-0">
+        7 Topik
+      </span>
+    </header>
+
+    <!-- Scrollable Main Content -->
+    <main class="flex-1 overflow-y-auto no-scrollbar px-5 py-5 flex flex-col gap-4">
+
+      <!-- 1. Kolom Pencarian Cepat -->
+      <section class="animate-fade-up">
+        <div class="relative flex items-center w-full h-12 px-3.5 rounded-2xl bg-white border border-slate-200/90 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/10 transition-all">
+          <span class="material-symbols-outlined text-[20px] text-slate-400 mr-2.5 shrink-0">search</span>
+          <input id="faq-search" type="text" autocomplete="off" placeholder="Cari kata kunci (mis. SKS, Bukit, durasi)..." class="w-full bg-transparent text-[13.5px] text-slate-900 placeholder:text-slate-400 focus:outline-none min-w-0" />
+          <button id="faq-clear" type="button" aria-label="Hapus pencarian" class="hidden w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 items-center justify-center shrink-0 ml-1 transition-colors">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Filter Kategori -->
+      <section class="animate-fade-up delay-1 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" id="faq-chips" role="tablist" aria-label="Filter kategori FAQ">
+        <button type="button" role="tab" aria-selected="true" data-category="all" class="faq-chip h-8 px-3.5 rounded-xl bg-brand text-white font-display text-[12px] font-semibold shrink-0 transition-all active:scale-95">
+          Semua
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-category="syarat" class="faq-chip h-8 px-3.5 rounded-xl bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 font-display text-[12px] font-semibold shrink-0 transition-all active:scale-95">
+          Syarat &amp; SKS
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-category="admin" class="faq-chip h-8 px-3.5 rounded-xl bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 font-display text-[12px] font-semibold shrink-0 transition-all active:scale-95">
+          Surat &amp; Alur
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-category="pelaksanaan" class="faq-chip h-8 px-3.5 rounded-xl bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 font-display text-[12px] font-semibold shrink-0 transition-all active:scale-95">
+          Pelaksanaan
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-category="laporan" class="faq-chip h-8 px-3.5 rounded-xl bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 font-display text-[12px] font-semibold shrink-0 transition-all active:scale-95">
+          Laporan
+        </button>
+      </section>
+
+      <!-- 3. Daftar Pertanyaan Accordion (Tertutup Default) -->
+      <section class="animate-fade-up delay-2 flex flex-col gap-2.5" id="faq-list">
+
+        <!-- FAQ 1: Syarat 87 SKS -->
+        <div class="faq-item rounded-2xl bg-white border border-slate-200/90 overflow-hidden transition-colors" data-category="syarat">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]">school</span>
+              </div>
+              <span class="font-display text-[13.5px] font-semibold text-slate-900 leading-snug">
+                Berapa minimal SKS untuk mengambil KP?
+              </span>
+            </div>
+            <span class="faq-chevron material-symbols-outlined text-[20px] text-slate-400 shrink-0 transition-transform duration-200">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-4 pb-4">
+            <div class="ml-11 p-3 rounded-xl bg-slate-50 border border-slate-100 text-[12.5px] text-slate-600 leading-relaxed">
+              Mahasiswa Prodi Sistem Informasi Fasilkom Unsri dapat mengambil KP setelah menempuh minimal <strong class="font-semibold text-brand">87 SKS</strong> tanpa nilai E, lulus mata kuliah prasyarat prodi, serta berstatus mahasiswa aktif di SIMAK Unsri.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2: Lokasi Pengurusan Surat Pengantar (Bukit–Indralaya) -->
+        <div class="faq-item rounded-2xl bg-white border border-slate-200/90 overflow-hidden transition-colors" data-category="admin">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-accent-soft text-accent-text flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]">apartment</span>
+              </div>
+              <span class="font-display text-[13.5px] font-semibold text-slate-900 leading-snug">
+                Di mana pengurusan surat pengantar KP dilakukan?
+              </span>
+            </div>
+            <span class="faq-chevron material-symbols-outlined text-[20px] text-slate-400 shrink-0 transition-transform duration-200">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-4 pb-4">
+            <div class="ml-11 p-3 rounded-xl bg-slate-50 border border-slate-100 text-[12.5px] text-slate-600 leading-relaxed flex flex-col gap-2">
+              <p>
+                Pemrosesan dan pengesahan surat pengantar KP kini dipusatkan di <strong class="font-semibold text-slate-800">Bagian Akademik Kampus Palembang (Bukit)</strong>. Bagi mahasiswa Kampus Indralaya, surat yang sudah selesai akan didistribusikan ke admin Indralaya (atau dapat diambil langsung di Bukit bila mendesak).
+              </p>
+              <a href="prosedur.html" class="sfx-link inline-flex items-center gap-1 self-start text-[12px] font-semibold text-brand hover:underline">
+                <span>Lihat detail alur lintas kampus</span>
+                <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3: Estimasi Waktu & Jika Ditolak Instansi -->
+        <div class="faq-item rounded-2xl bg-white border border-slate-200/90 overflow-hidden transition-colors" data-category="admin">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]">hourglass_top</span>
+              </div>
+              <span class="font-display text-[13.5px] font-semibold text-slate-900 leading-snug">
+                Kapan sebaiknya mengajukan surat &amp; bagaimana jika ditolak instansi?
+              </span>
+            </div>
+            <span class="faq-chevron material-symbols-outlined text-[20px] text-slate-400 shrink-0 transition-transform duration-200">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-4 pb-4">
+            <div class="ml-11 p-3 rounded-xl bg-slate-50 border border-slate-100 text-[12.5px] text-slate-600 leading-relaxed">
+              Ajukan surat minimal <strong class="font-semibold text-slate-800">2–4 minggu sebelum jadwal mulai KP</strong> (khususnya mahasiswa Indralaya) untuk mengantisipasi antrean tanda tangan di Bukit dan distribusi surat. Jika pengajuan ditolak instansi, segera siapkan instansi alternatif dan ajukan permohonan surat pengantar baru sesuai prosedur yang sama.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4: Durasi Minimal -->
+        <div class="faq-item rounded-2xl bg-white border border-slate-200/90 overflow-hidden transition-colors" data-category="pelaksanaan">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]">schedule</span>
+              </div>
+              <span class="font-display text-[13.5px] font-semibold text-slate-900 leading-snug">
+                Berapa lama durasi minimal pelaksanaan KP?
+              </span>
+            </div>
+            <span class="faq-chevron material-symbols-outlined text-[20px] text-slate-400 shrink-0 transition-transform duration-200">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-4 pb-4">
+            <div class="ml-11 p-3 rounded-xl bg-slate-50 border border-slate-100 text-[12.5px] text-slate-600 leading-relaxed">
+              Durasi minimal pelaksanaan Kerja Praktik adalah <strong class="font-semibold text-brand">1 bulan (30 hari kerja)</strong> atau setara dengan 160 jam kerja efektif di instansi atau perusahaan mitra.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 5: Mandiri atau Kelompok -->
+        <div class="faq-item rounded-2xl bg-white border border-slate-200/90 overflow-hidden transition-colors" data-category="pelaksanaan">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]">groups</span>
+              </div>
+              <span class="font-display text-[13.5px] font-semibold text-slate-900 leading-snug">
+                Apakah KP bisa dilakukan secara mandiri atau kelompok?
+              </span>
+            </div>
+            <span class="faq-chevron material-symbols-outlined text-[20px] text-slate-400 shrink-0 transition-transform duration-200">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-4 pb-4">
+            <div class="ml-11 p-3 rounded-xl bg-slate-50 border border-slate-100 text-[12.5px] text-slate-600 leading-relaxed">
+              KP dapat dilakukan secara <strong class="font-semibold text-slate-800">mandiri maupun berkelompok</strong> (umumnya 2–3 mahasiswa dalam satu instansi), namun pembagian topik bahasan dan penyusunan laporan akhir tetap wajib dilakukan secara individual.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 6: Dosen Pembimbing -->
+        <div class="faq-item rounded-2xl bg-white border border-slate-200/90 overflow-hidden transition-colors" data-category="pelaksanaan">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]">person_check</span>
+              </div>
+              <span class="font-display text-[13.5px] font-semibold text-slate-900 leading-snug">
+                Siapa yang berhak menjadi dosen pembimbing KP?
+              </span>
+            </div>
+            <span class="faq-chevron material-symbols-outlined text-[20px] text-slate-400 shrink-0 transition-transform duration-200">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-4 pb-4">
+            <div class="ml-11 p-3 rounded-xl bg-slate-50 border border-slate-100 text-[12.5px] text-slate-600 leading-relaxed">
+              Dosen Pembimbing KP adalah <strong class="font-semibold text-slate-800">Dosen Tetap Prodi Sistem Informasi Fasilkom Unsri</strong> yang ditetapkan melalui Koordinator KP dan SK Dekan. Mahasiswa wajib melakukan minimal 8 sesi bimbingan yang tercatat di kartu kendali.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 7: Format Laporan -->
+        <div class="faq-item rounded-2xl bg-white border border-slate-200/90 overflow-hidden transition-colors" data-category="laporan">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]">menu_book</span>
+              </div>
+              <span class="font-display text-[13.5px] font-semibold text-slate-900 leading-snug">
+                Bagaimana format penulisan laporan akhir KP?
+              </span>
+            </div>
+            <span class="faq-chevron material-symbols-outlined text-[20px] text-slate-400 shrink-0 transition-transform duration-200">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-4 pb-4">
+            <div class="ml-11 p-3 rounded-xl bg-slate-50 border border-slate-100 text-[12.5px] text-slate-600 leading-relaxed">
+              Mengikuti pedoman resmi Prodi SI Unsri: kertas <strong class="font-semibold text-slate-800">A4</strong>, font <strong class="font-semibold text-slate-800">Times New Roman 12pt</strong>, spasi <strong class="font-semibold text-slate-800">1,5</strong>, margin <strong class="font-semibold text-slate-800">4-3-3-3 cm</strong>, serta melampirkan lembar pengesahan, logbook harian, kartu kendali bimbingan, dan surat selesai KP dari instansi.
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- 4. Empty State Pencarian -->
+      <section id="faq-empty" class="hidden rounded-2xl bg-white border border-slate-200/90 py-10 px-6 flex-col items-center justify-center text-center">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+          <span class="material-symbols-outlined text-[26px]">search_off</span>
+        </div>
+        <h3 class="font-display text-[14.5px] font-bold text-slate-900">Pertanyaan tidak ditemukan</h3>
+        <p class="text-[12.5px] text-slate-500 mt-1 mb-4 max-w-[240px] leading-relaxed">
+          Coba gunakan kata kunci lebih singkat atau pilih kategori "Semua".
+        </p>
+        <button id="faq-reset" type="button" class="h-9 px-4 rounded-xl bg-brand-soft hover:bg-blue-100 text-brand font-display text-[12.5px] font-semibold inline-flex items-center gap-1.5 transition-colors active:scale-95">
+          <span class="material-symbols-outlined text-[16px]">refresh</span>
+          <span>Reset Filter</span>
+        </button>
+      </section>
+
+      <!-- 5. Kartu Bantuan / Evaluasi -->
+      <section class="animate-fade-up delay-3 pt-1 pb-2">
+        <div class="rounded-2xl bg-white border border-slate-200/90 p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">info</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-display text-[13.5px] font-bold text-slate-900 truncate">Butuh info resmi lainnya?</span>
+              <span class="text-[12px] text-slate-500 truncate">Cek halaman Tentang &amp; evaluasi web</span>
+            </div>
+          </div>
+          <a href="tentang.html" class="sfx-link h-9 px-3.5 rounded-xl bg-brand hover:bg-brand-dark text-white font-display text-[12px] font-semibold flex items-center shrink-0 transition-all active:scale-95">
+            Tentang
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (FAQ Aktif) -->
+    <nav aria-label="Navigasi utama" class="shrink-0 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 h-[72px] flex items-center justify-around z-20">
+      <a href="beranda.html" class="sfx-link flex flex-col items-center justify-center gap-1 flex-1 py-1.5 text-slate-400 hover:text-slate-700 transition-colors">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span class="text-[11px] font-medium">Beranda</span>
+      </a>
+      <a href="prosedur.html" class="sfx-link flex flex-col items-center justify-center gap-1 flex-1 py-1.5 text-slate-400 hover:text-slate-700 transition-colors">
+        <span class="material-symbols-outlined text-[22px]">route</span>
+        <span class="text-[11px] font-medium">Alur</span>
+      </a>
+      <a href="video.html" class="sfx-link flex flex-col items-center justify-center gap-1 flex-1 py-1.5 text-slate-400 hover:text-slate-700 transition-colors">
+        <span class="material-symbols-outlined text-[22px]">play_circle</span>
+        <span class="text-[11px] font-medium">Video</span>
+      </a>
+      <a href="faq.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 flex-1 py-1.5 text-brand">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">help</span>
+        <span class="text-[11px] font-semibold">FAQ</span>
+      </a>
+      <a href="tentang.html" class="sfx-link flex flex-col items-center justify-center gap-1 flex-1 py-1.5 text-slate-400 hover:text-slate-700 transition-colors">
+        <span class="material-symbols-outlined text-[22px]">info</span>
+        <span class="text-[11px] font-medium">Tentang</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Aset Audio SFX -->
+  <audio id="sfx-click" src="assets/audio/click.mp3" preload="none"></audio>
+
+  <script>
+    (function () {
+      const clickAudio = document.getElementById('sfx-click');
+
+      function playSoftClick(freq = 520) {
+        if (clickAudio && clickAudio.readyState >= 2) {
+          clickAudio.currentTime = 0;
+          clickAudio.play().catch(() => {});
+          return;
+        }
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.55, ctx.currentTime + 0.05);
+          gain.gain.setValueAtTime(0.04, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.05);
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('.sfx-link').forEach(el => {
+        el.addEventListener('click', () => playSoftClick(520));
+      });
+
+      const searchInput = document.getElementById('faq-search');
+      const clearBtn = document.getElementById('faq-clear');
+      const resetBtn = document.getElementById('faq-reset');
+      const emptyState = document.getElementById('faq-empty');
+      const countBadge = document.getElementById('faq-count-badge');
+      const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+      const chips = Array.from(document.querySelectorAll('.faq-chip'));
+
+      let activeCategory = 'all';
+
+      function filterFAQs() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        clearBtn.classList.toggle('hidden', query.length === 0);
+        clearBtn.classList.toggle('flex', query.length > 0);
+
+        faqItems.forEach(item => {
+          const category = item.dataset.category;
+          const text = item.textContent.toLowerCase();
+          const matchesCategory = activeCategory === 'all' || category === activeCategory;
+          const matchesQuery = query === '' || text.includes(query);
+
+          if (matchesCategory && matchesQuery) {
+            item.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+
+        countBadge.textContent = `${visibleCount} Topik`;
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+        emptyState.classList.toggle('flex', visibleCount === 0);
+      }
+
+      // Accordion toggle
+      faqItems.forEach(item => {
+        const trigger = item.querySelector('.faq-trigger');
+        const panel = item.querySelector('.faq-panel');
+        const chevron = item.querySelector('.faq-chevron');
+
+        trigger.addEventListener('click', () => {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          panel.classList.toggle('hidden', expanded);
+          chevron.classList.toggle('rotate-180', !expanded);
+          playSoftClick(500);
+        });
+      });
+
+      // Category chip filter
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          activeCategory = chip.dataset.category;
+          playSoftClick(580);
+
+          chips.forEach(c => {
+            const selected = c === chip;
+            c.setAttribute('aria-selected', String(selected));
+            if (selected) {
+              c.className = 'faq-chip h-8 px-3.5 rounded-xl bg-brand text-white font-display text-[12px] font-semibold shrink-0 transition-all active:scale-95';
+            } else {
+              c.className = 'faq-chip h-8 px-3.5 rounded-xl bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 font-display text-[12px] font-semibold shrink-0 transition-all active:scale-95';
+            }
+          });
+          filterFAQs();
+        });
+      });
+
+      searchInput.addEventListener('input', filterFAQs);
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        playSoftClick(420);
+        filterFAQs();
+        searchInput.focus();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        chips[0].click();
+      });
+    })();
+  </script>
+</body>
+</html>

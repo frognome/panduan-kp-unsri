@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Laporan Akhir &amp; Penyelesaian — Panduan KP SI Unsri</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300..500,0..1,0" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#1E3A8A',
+              light: '#2563EB',
+              soft: '#EFF6FF',
+              dark: '#172554',
+            },
+            accent: {
+              DEFAULT: '#F59E0B',
+              soft: '#FFFBEB',
+              border: '#FDE68A',
+              text: '#B45309',
+            },
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .desktop-backdrop {
+      background-color: #F1F5F9;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.18s; }
+    .delay-4 { animation-delay: 0.24s; }
+  </style>
+</head>
+<body class="desktop-backdrop text-slate-900 min-h-[100dvh] flex items-center justify-center sm:py-6">
+
+  <!-- App Shell -->
+  <div class="w-full max-w-[430px] h-[100dvh] sm:h-[840px] bg-slate-50/70 sm:rounded-[32px] sm:border sm:border-slate-200/90 sm:shadow-[0_24px_60px_-15px_rgba(15,23,42,0.12)] flex flex-col overflow-hidden relative">
+
+    <!-- Header -->
+    <header class="shrink-0 bg-white/90 backdrop-blur-md border-b border-slate-200/70 px-4 h-16 flex items-center justify-between gap-3 z-20">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="beranda.html" aria-label="Kembali ke Beranda" class="sfx-link w-9 h-9 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-brand shrink-0 transition-colors active:scale-95">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <span class="text-[11px] font-medium text-slate-400 leading-none">Tahap 5 dari 5</span>
+          <h1 class="font-display text-[16px] font-bold tracking-[-0.02em] text-slate-900 mt-1 leading-none truncate">
+            Laporan &amp; Penyelesaian
+          </h1>
+        </div>
+      </div>
+      <span id="header-progress" class="text-[11px] font-semibold text-brand bg-brand-soft px-2.5 py-1 rounded-lg tabular-nums shrink-0">
+        0/4
+      </span>
+    </header>
+
+    <!-- Scrollable Main Content -->
+    <main class="flex-1 overflow-y-auto no-scrollbar px-5 py-5 flex flex-col gap-5">
+
+      <!-- 1. Ringkasan Kesiapan Penyelesaian (Circular Progress Ring) -->
+      <section class="animate-fade-up rounded-2xl bg-white border border-slate-200/90 p-4 flex items-center justify-between gap-4">
+        <div class="flex flex-col min-w-0">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+            Status Penyelesaian
+          </span>
+          <h2 id="readiness-title" class="font-display text-[15.5px] font-bold text-slate-900 mt-0.5 truncate">
+            Persiapan Akhir KP
+          </h2>
+          <p id="readiness-subtitle" class="text-[12px] text-slate-500 mt-0.5 leading-snug">
+            0 dari 4 syarat selesai terpenuhi
+          </p>
+        </div>
+
+        <!-- SVG Progress Ring -->
+        <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+          <svg class="w-14 h-14 -rotate-90" viewBox="0 0 56 56" aria-hidden="true">
+            <circle cx="28" cy="28" r="22" fill="none" stroke="#E2E8F0" stroke-width="4.5"></circle>
+            <circle id="progress-ring" cx="28" cy="28" r="22" fill="none" stroke="#1E3A8A" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="138.23" stroke-dashoffset="138.23" class="transition-all duration-300 ease-out"></circle>
+          </svg>
+          <span id="progress-text" class="absolute font-display text-[12px] font-bold text-brand tabular-nums">
+            0%
+          </span>
+        </div>
+      </section>
+
+      <!-- 2. Sistematika Laporan KP (Accordion Ringkas) -->
+      <section class="animate-fade-up delay-1 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between px-0.5">
+          <h2 class="font-display text-[14.5px] font-bold tracking-[-0.01em] text-slate-900">
+            Sistematika Laporan KP
+          </h2>
+          <span class="text-[11.5px] font-medium text-slate-400">Ketuk untuk rincian</span>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-slate-200/90 divide-y divide-slate-100 overflow-hidden">
+          <!-- Acc 1: Bab I - II -->
+          <div class="acc-item">
+            <button type="button" aria-expanded="false" class="acc-trigger w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-brand-soft text-brand font-display text-[12px] font-bold flex items-center justify-center shrink-0">
+                  I–II
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-display text-[13.5px] font-semibold text-slate-900 truncate">Pendahuluan &amp; Tinjauan Instansi</span>
+                  <span class="text-[12px] text-slate-500 truncate">Latar belakang, tujuan, &amp; profil mitra</span>
+                </div>
+              </div>
+              <span class="acc-chevron material-symbols-outlined text-[20px] text-slate-400 shrink-0 transition-transform duration-200">expand_more</span>
+            </button>
+            <div class="acc-panel hidden px-4 pb-4">
+              <div class="ml-11 p-3 rounded-xl bg-slate-50 border border-slate-100 text-[12.5px] text-slate-600 leading-relaxed">
+                <strong class="font-semibold text-slate-800">Bab I:</strong> Latar belakang, rumusan masalah, batasan, tujuan, dan manfaat KP.<br />
+                <strong class="font-semibold text-slate-800">Bab II:</strong> Gambaran umum instansi, struktur organisasi, visi misi, serta landasan teori relevan.
+              </div>
+            </div>
+          </div>
+
+          <!-- Acc 2: Bab III - IV -->
+          <div class="acc-item">
+            <button type="button" aria-expanded="false" class="acc-trigger w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-brand-soft text-brand font-display text-[12px] font-bold flex items-center justify-center shrink-0">
+                  III–IV
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-display text-[13.5px] font-semibold text-slate-900 truncate">Metodologi &amp; Pembahasan</span>
+                  <span class="text-[12px] text-slate-500 truncate">Analisis sistem berjalan &amp; hasil KP</span>
+                </div>
+              </div>
+              <span class="acc-chevron material-symbols-outlined text-[20px] text-slate-400 shrink-0 transition-transform duration-200">expand_more</span>
+            </button>
+            <div class="acc-panel hidden px-4 pb-4">
+              <div class="ml-11 p-3 rounded-xl bg-slate-50 border border-slate-100 text-[12.5px] text-slate-600 leading-relaxed">
+                <strong class="font-semibold text-slate-800">Bab III:</strong> Metode pengumpulan data, tahapan pengerjaan, dan analisis sistem berjalan.<br />
+                <strong class="font-semibold text-slate-800">Bab IV:</strong> Rancangan solusi, implementasi/hasil kegiatan, serta pembahasan temuan lapangan.
+              </div>
+            </div>
+          </div>
+
+          <!-- Acc 3: Bab V & Lampiran -->
+          <div class="acc-item">
+            <button type="button" aria-expanded="false" class="acc-trigger w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-brand-soft text-brand font-display text-[12px] font-bold flex items-center justify-center shrink-0">
+                  V+
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-display text-[13.5px] font-semibold text-slate-900 truncate">Penutup &amp; Lampiran Wajib</span>
+                  <span class="text-[12px] text-slate-500 truncate">Kesimpulan, saran, &amp; bukti pendukung</span>
+                </div>
+              </div>
+              <span class="acc-chevron material-symbols-outlined text-[20px] text-slate-400 shrink-0 transition-transform duration-200">expand_more</span>
+            </button>
+            <div class="acc-panel hidden px-4 pb-4">
+              <div class="ml-11 p-3 rounded-xl bg-slate-50 border border-slate-100 text-[12.5px] text-slate-600 leading-relaxed">
+                <strong class="font-semibold text-slate-800">Bab V:</strong> Kesimpulan ringkas menjawab tujuan dan saran pengembangan.<br />
+                <strong class="font-semibold text-slate-800">Lampiran:</strong> Lembar pengesahan, salinan surat balasan, logbook harian, kartu kendali bimbingan, dan form penilaian.
+              </div>
+            </div>
+          </div>
+
+          <!-- Acc 4: Ketentuan Tata Tulis -->
+          <div class="acc-item">
+            <button type="button" aria-expanded="false" class="acc-trigger w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-accent-soft text-accent-text flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">format_align_left</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-display text-[13.5px] font-semibold text-slate-900 truncate">Standar Tata Tulis</span>
+                  <span class="text-[12px] text-slate-500 truncate">Kertas A4, Times New Roman 12pt</span>
+                </div>
+              </div>
+              <span class="acc-chevron material-symbols-outlined text-[20px] text-slate-400 shrink-0 transition-transform duration-200">expand_more</span>
+            </button>
+            <div class="acc-panel hidden px-4 pb-4">
+              <div class="ml-11 p-3 rounded-xl bg-slate-50 border border-slate-100 text-[12.5px] text-slate-600 leading-relaxed">
+                Gunakan kertas <strong class="font-semibold text-slate-800">A4</strong>, font <strong class="font-semibold text-slate-800">Times New Roman 12pt</strong>, spasi <strong class="font-semibold text-slate-800">1,5</strong>, dan margin <strong class="font-semibold text-slate-800">4-3-3-3 cm</strong> (kiri-atas-kanan-bawah) mengikuti pedoman resmi Prodi SI Unsri.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Alur Seminar & Evaluasi KP (Stepper Vertikal Ringkas) -->
+      <section class="animate-fade-up delay-2 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between px-0.5">
+          <h2 class="font-display text-[14.5px] font-bold tracking-[-0.01em] text-slate-900">
+            Alur Seminar &amp; Evaluasi KP
+          </h2>
+          <span class="text-[11.5px] font-medium text-slate-400">3 Tahap</span>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-slate-200/90 p-4 flex flex-col">
+          <!-- Step 1 -->
+          <div class="flex gap-3.5">
+            <div class="flex flex-col items-center shrink-0">
+              <div class="w-7 h-7 rounded-full bg-brand text-white font-display text-[12px] font-bold flex items-center justify-center">1</div>
+              <div class="w-[1.5px] flex-1 bg-slate-200 my-1.5"></div>
+            </div>
+            <div class="pb-4 min-w-0">
+              <h3 class="font-display text-[13.5px] font-bold text-slate-900 leading-snug">
+                Pendaftaran Seminar KP
+              </h3>
+              <p class="text-[12.5px] text-slate-500 mt-0.5 leading-relaxed">
+                Setelah laporan di-ACC dosen pembimbing, daftarkan jadwal seminar sesuai prosedur prodi Fasilkom Unsri.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="flex gap-3.5">
+            <div class="flex flex-col items-center shrink-0">
+              <div class="w-7 h-7 rounded-full bg-brand text-white font-display text-[12px] font-bold flex items-center justify-center">2</div>
+              <div class="w-[1.5px] flex-1 bg-slate-200 my-1.5"></div>
+            </div>
+            <div class="pb-4 min-w-0">
+              <h3 class="font-display text-[13.5px] font-bold text-slate-900 leading-snug">
+                Paparan Hasil &amp; Tanya Jawab
+              </h3>
+              <p class="text-[12.5px] text-slate-500 mt-0.5 leading-relaxed">
+                Presentasikan hasil kegiatan KP dan solusi sistem di hadapan dosen pembimbing serta penguji.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="flex gap-3.5">
+            <div class="flex flex-col items-center shrink-0">
+              <div class="w-7 h-7 rounded-full bg-accent text-white font-display text-[12px] font-bold flex items-center justify-center">3</div>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-display text-[13.5px] font-bold text-slate-900 leading-snug">
+                Revisi, Pengesahan, &amp; Pengumpulan
+              </h3>
+              <p class="text-[12.5px] text-slate-500 mt-0.5 leading-relaxed">
+                Selesaikan revisi pasca-seminar, lengkapi tanda tangan pengesahan, lalu kumpulkan berkas akhir agar nilai KP keluar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Checklist Syarat Selesai KP (Interaktif) -->
+      <section class="animate-fade-up delay-3 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between px-0.5">
+          <h2 class="font-display text-[14.5px] font-bold tracking-[-0.01em] text-slate-900">
+            Checklist Penyelesaian Akhir
+          </h2>
+          <button id="reset-btn" type="button" class="hidden text-[11.5px] font-semibold text-slate-400 hover:text-brand transition-colors">
+            Reset
+          </button>
+        </div>
+
+        <div id="checklist-container" class="rounded-2xl bg-white border border-slate-200/90 divide-y divide-slate-100 overflow-hidden">
+          <button type="button" data-key="pengesahan" data-checked="false" class="checklist-item w-full p-3.5 flex items-center gap-3 text-left hover:bg-slate-50/80 transition-colors">
+            <div class="checkbox-box w-5 h-5 rounded-md border border-slate-300 bg-white flex items-center justify-center shrink-0 transition-all">
+              <span class="material-symbols-outlined text-[15px] text-transparent">check</span>
+            </div>
+            <span class="item-text text-[13.5px] text-slate-700 leading-snug flex-1">
+              Lembar pengesahan bertandatangan lengkap
+            </span>
+          </button>
+
+          <button type="button" data-key="logbook" data-checked="false" class="checklist-item w-full p-3.5 flex items-center gap-3 text-left hover:bg-slate-50/80 transition-colors">
+            <div class="checkbox-box w-5 h-5 rounded-md border border-slate-300 bg-white flex items-center justify-center shrink-0 transition-all">
+              <span class="material-symbols-outlined text-[15px] text-transparent">check</span>
+            </div>
+            <span class="item-text text-[13.5px] text-slate-700 leading-snug flex-1">
+              Logbook bimbingan minimal 8 kali sesi
+            </span>
+          </button>
+
+          <button type="button" data-key="nilai" data-checked="false" class="checklist-item w-full p-3.5 flex items-center gap-3 text-left hover:bg-slate-50/80 transition-colors">
+            <div class="checkbox-box w-5 h-5 rounded-md border border-slate-300 bg-white flex items-center justify-center shrink-0 transition-all">
+              <span class="material-symbols-outlined text-[15px] text-transparent">check</span>
+            </div>
+            <span class="item-text text-[13.5px] text-slate-700 leading-snug flex-1">
+              Surat selesai KP &amp; form nilai pembimbing lapangan
+            </span>
+          </button>
+
+          <button type="button" data-key="kumpul" data-checked="false" class="checklist-item w-full p-3.5 flex items-center gap-3 text-left hover:bg-slate-50/80 transition-colors">
+            <div class="checkbox-box w-5 h-5 rounded-md border border-slate-300 bg-white flex items-center justify-center shrink-0 transition-all">
+              <span class="material-symbols-outlined text-[15px] text-transparent">check</span>
+            </div>
+            <span class="item-text text-[13.5px] text-slate-700 leading-snug flex-1">
+              Pengumpulan berkas akhir ke akademik (Bukit / Indralaya)
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. Navigasi Berurutan (Komposit) -->
+      <section class="animate-fade-up delay-4 flex items-center gap-2.5 pt-1 pb-2">
+        <a href="pelaksanaan.html" class="sfx-link h-12 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-600 font-display text-[13.5px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span>Bimbingan</span>
+        </a>
+        <a href="video.html" class="sfx-link flex-1 h-12 px-4 rounded-xl bg-brand hover:bg-brand-dark text-white font-display text-[13.5px] font-semibold flex items-center justify-center gap-1.5 shadow-[0_8px_20px_-8px_rgba(30,58,138,0.45)] transition-all active:scale-[0.98]">
+          <span>Tonton Video Alur</span>
+          <span class="material-symbols-outlined text-[18px]">play_circle</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Seragam 5 Menu) -->
+    <nav aria-label="Navigasi utama" class="shrink-0 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 h-[72px] flex items-center justify-around z-20">
+      <a href="beranda.html" aria-current="page" class="sfx-link flex flex-col items-center justify-center gap-1 flex-1 py-1.5 text-brand">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">home</span>
+        <span class="text-[11px] font-semibold">Beranda</span>
+      </a>
+      <a href="prosedur.html" class="sfx-link flex flex-col items-center justify-center gap-1 flex-1 py-1.5 text-slate-400 hover:text-slate-700 transition-colors">
+        <span class="material-symbols-outlined text-[22px]">route</span>
+        <span class="text-[11px] font-medium">Alur</span>
+      </a>
+      <a href="video.html" class="sfx-link flex flex-col items-center justify-center gap-1 flex-1 py-1.5 text-slate-400 hover:text-slate-700 transition-colors">
+        <span class="material-symbols-outlined text-[22px]">play_circle</span>
+        <span class="text-[11px] font-medium">Video</span>
+      </a>
+      <a href="faq.html" class="sfx-link flex flex-col items-center justify-center gap-1 flex-1 py-1.5 text-slate-400 hover:text-slate-700 transition-colors">
+        <span class="material-symbols-outlined text-[22px]">help</span>
+        <span class="text-[11px] font-medium">FAQ</span>
+      </a>
+      <a href="tentang.html" class="sfx-link flex flex-col items-center justify-center gap-1 flex-1 py-1.5 text-slate-400 hover:text-slate-700 transition-colors">
+        <span class="material-symbols-outlined text-[22px]">info</span>
+        <span class="text-[11px] font-medium">Tentang</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Aset Audio SFX -->
+  <audio id="sfx-click" src="assets/audio/click.mp3" preload="none"></audio>
+
+  <script>
+    (function () {
+      const clickAudio = document.getElementById('sfx-click');
+
+      function playSoftClick(freq = 520) {
+        if (clickAudio && clickAudio.readyState >= 2) {
+          clickAudio.currentTime = 0;
+          clickAudio.play().catch(() => {});
+          return;
+        }
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.55, ctx.currentTime + 0.05);
+          gain.gain.setValueAtTime(0.04, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.05);
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('.sfx-link').forEach(el => {
+        el.addEventListener('click', () => playSoftClick(520));
+      });
+
+      /* === 1. ACCORDION SISTEMATIKA BAB === */
+      document.querySelectorAll('.acc-item').forEach(item => {
+        const trigger = item.querySelector('.acc-trigger');
+        const panel = item.querySelector('.acc-panel');
+        const chevron = item.querySelector('.acc-chevron');
+
+        trigger.addEventListener('click', () => {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          panel.classList.toggle('hidden', expanded);
+          chevron.classList.toggle('rotate-180', !expanded);
+          playSoftClick(500);
+        });
+      });
+
+      /* === 2. CHECKLIST & PROGRESS RING === */
+      const STORAGE_KEY = 'kp_si_unsri_laporan_checklist';
+      const items = Array.from(document.querySelectorAll('.checklist-item'));
+      const ring = document.getElementById('progress-ring');
+      const progressText = document.getElementById('progress-text');
+      const headerProgress = document.getElementById('header-progress');
+      const readinessTitle = document.getElementById('readiness-title');
+      const readinessSubtitle = document.getElementById('readiness-subtitle');
+      const resetBtn = document.getElementById('reset-btn');
+      const circumference = 138.23;
+
+      let savedState = {};
+      try {
+        savedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch (e) {}
+
+      function applyVisual(item, checked) {
+        item.dataset.checked = String(checked);
+        const box = item.querySelector('.checkbox-box');
+        const icon = box.querySelector('.material-symbols-outlined');
+        const text = item.querySelector('.item-text');
+
+        if (checked) {
+          box.classList.remove('border-slate-300', 'bg-white');
+          box.classList.add('border-brand', 'bg-brand');
+          icon.classList.remove('text-transparent');
+          icon.classList.add('text-white');
+          text.classList.add('line-through', 'text-slate-400');
+          text.classList.remove('text-slate-700');
+        } else {
+          box.classList.add('border-slate-300', 'bg-white');
+          box.classList.remove('border-brand', 'bg-brand');
+          icon.classList.add('text-transparent');
+          icon.classList.remove('text-white');
+          text.classList.remove('line-through', 'text-slate-400');
+          text.classList.add('text-slate-700');
+        }
+      }
+
+      function updateProgress() {
+        const total = items.length;
+        const checkedCount = items.filter(i => i.dataset.checked === 'true').length;
+        const pct = Math.round((checkedCount / total) * 100);
+        const offset = circumference - (pct / 100) * circumference;
+
+        ring.style.strokeDashoffset = offset;
+        progressText.textContent = pct + '%';
+        headerProgress.textContent = `${checkedCount}/${total}`;
+        readinessSubtitle.textContent = `${checkedCount} dari ${total} syarat selesai terpenuhi`;
+
+        if (checkedCount === total) {
+          readinessTitle.textContent = 'Siap Tuntaskan KP!';
+          ring.setAttribute('stroke', '#16A34A');
+          resetBtn.classList.remove('hidden');
+        } else if (checkedCount > 0) {
+          readinessTitle.textContent = 'Hampir Selesai!';
+          ring.setAttribute('stroke', '#1E3A8A');
+          resetBtn.classList.remove('hidden');
+        } else {
+          readinessTitle.textContent = 'Persiapan Akhir KP';
+          ring.setAttribute('stroke', '#1E3A8A');
+          resetBtn.classList.add('hidden');
+        }
+      }
+
+      items.forEach(item => {
+        const key = item.dataset.key;
+        if (savedState[key]) applyVisual(item, true);
+
+        item.addEventListener('click', () => {
+          const next = item.dataset.checked !== 'true';
+          applyVisual(item, next);
+          playSoftClick(next ? 640 : 420);
+          savedState[key] = next;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+          } catch (e) {}
+          updateProgress();
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        savedState = {};
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        items.forEach(item => applyVisual(item, false));
+        playSoftClick(380);
+        updateProgress();
+      });
+
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
